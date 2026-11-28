@@ -2,8 +2,10 @@ let express = require("express");
 let mongoose = require("mongoose");
 const enquiryRoutes = require("./App/routes/enquiryRoutes");
 require("dotenv").config();
+let cors = require("cors");
 let app = express();
 
+app.use(cors());
 app.use(express.json());
 
 app.use("/api/web/enquiry", enquiryRoutes);

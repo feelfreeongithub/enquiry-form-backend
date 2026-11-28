@@ -1,15 +1,15 @@
 const enquiryModel = require("../../models/enquiryMoidel");
 
 let insertEnquiry = (req, res) => {
-  let { sName, sEmail, sPhone, sMessage } = req.body;
+  let { name, email, phone, message } = req.body;
 
   //   console.log(sName, sEmail, sPhone, sMessage);
 
   let enquiryData = new enquiryModel({
-    name: sName,
-    email: sEmail,
-    phone: sPhone,
-    message: sMessage,
+    name,
+    email,
+    phone,
+    message,
   });
 
   enquiryData
@@ -30,4 +30,19 @@ let insertEnquiry = (req, res) => {
     });
 };
 
-module.exports = { insertEnquiry };
+let enquiryList = async (req, res) => {
+  let enquiryListData = await enquiryModel.find();
+  //   res.send({
+  //     status: 1,
+  //     message: "Enquiry list fetched",
+  //     data: enquiryListData,
+  //   });
+
+  res.status(200).json({
+    status: 1,
+    message: "Enquiry list fetched",
+    data: enquiryListData,
+  });
+};
+
+module.exports = { insertEnquiry, enquiryList };
